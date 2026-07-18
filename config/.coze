@@ -1,0 +1,10 @@
+[project]
+requires = ["nodejs-24"]
+
+[dev]
+build = ["bash", "-c", "pnpm install && pnpm run build"]
+run = ["npx", "serve", "-l", "5000", "-s", "dist"]
+
+[deploy]
+build = ["bash", "-c", "pnpm install && pnpm run build"]
+run = ["npx", "serve", "-l", "5000", "-s", "dist"]

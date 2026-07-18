@@ -1,0 +1,158 @@
+@import './variables.css';
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nuo-dark);
+  color: var(--nuo-bone);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 移除全局噪点覆盖层，改为在 HomePage 中局部实现，避免影响 z-index 层级 */
+/* body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 9999;
+} */
+
+/* 烛光闪烁动画 */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  5% { opacity: 0.85; }
+  10% { opacity: 0.95; }
+  15% { opacity: 0.88; }
+  20% { opacity: 1; }
+  50% { opacity: 0.95; }
+  55% { opacity: 0.9; }
+  60% { opacity: 1; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px var(--nuo-gold-20), 0 0 40px var(--nuo-gold-10); }
+  50% { box-shadow: 0 0 30px var(--nuo-gold-30), 0 0 60px var(--nuo-gold-20); }
+}
+
+@keyframes rise-smoke {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 通用标题样式 */
+.nuo-title {
+  font-family: var(--font-title);
+  color: var(--nuo-gold);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 20px var(--nuo-gold-20);
+}
+
+.nuo-subtitle {
+  font-family: var(--font-accent);
+  color: var(--nuo-patina);
+  letter-spacing: 0.1em;
+}
+
+/* 通用按钮 */
+.nuo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  background: transparent;
+  border: 1px solid var(--nuo-gold);
+  color: var(--nuo-gold);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.4s var(--nuo-ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.nuo-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--nuo-gold);
+  opacity: 0;
+  transition: opacity 0.4s var(--nuo-ease);
+}
+
+.nuo-btn:hover::before {
+  opacity: 0.15;
+}
+
+.nuo-btn:hover {
+  box-shadow: 0 0 20px var(--nuo-gold-20), 0 0 40px var(--nuo-gold-10);
+  transform: scale(1.02);
+}
+
+.nuo-btn--red {
+  border-color: var(--nuo-red);
+  color: var(--nuo-red);
+}
+
+.nuo-btn--red::before {
+  background: var(--nuo-red);
+}
+
+.nuo-btn--red:hover {
+  box-shadow: 0 0 20px rgba(184, 50, 48, 0.3), 0 0 40px rgba(184, 50, 48, 0.15);
+}
+
+/* 分割线 — 傩纹装饰 */
+.nuo-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--nuo-gold-30), transparent);
+  margin: var(--spacing-lg) 0;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nuo-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nuo-ash);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nuo-gold-30);
+}
+
+/* 摆动动画 */
+@keyframes sway {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}

@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nuo-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-title: 'ZCOOL XiaoWei', 'Noto Serif SC', 'STSong', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-nuo-darker text-gray-200 overflow-x-hidden;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    /* 增加全局背景色，确保没有意外的白色底色 */
+    background-color: #040303;
+  }
+}
+
+.nuo-title {
+  font-family: var(--font-title);
+}
+
+.nuo-glow {
+  text-shadow: 0 0 24px rgba(220, 182, 109, 0.4);
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040303;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 182, 109, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 182, 109, 0.6);
+}

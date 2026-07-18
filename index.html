@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <title>傩戏 · 千面神灵的召唤</title>
+    <script>
+      // #region debug-point C:entry-file-branch
+      window.__TRAE_DEBUG_POST__ = function (hypothesisId, msg, data) {
+        fetch('http://127.0.0.1:7777/event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: 'local-html-blank',
+            runId: 'pre-fix',
+            hypothesisId: hypothesisId,
+            location: 'index.html',
+            msg: '[DEBUG] ' + msg,
+            data: data || {},
+            ts: Date.now()
+          })
+        }).catch(function () {});
+      };
+      window.__TRAE_DEBUG_POST__('C', 'entry script start', {
+        href: window.location.href,
+        pathname: window.location.pathname,
+        protocol: window.location.protocol
+      });
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        var isResourceError = target && target !== window;
+        window.__TRAE_DEBUG_POST__(isResourceError ? 'B' : 'A', isResourceError ? 'resource load error' : 'runtime error', {
+          message: event.message || '',
+          filename: event.filename || '',
+          lineno: event.lineno || 0,
+          colno: event.colno || 0,
+          tagName: target && target.tagName ? target.tagName : '',
+          source: target && (target.src || target.href) ? (target.src || target.href) : ''
+        });
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event.reason;
+        window.__TRAE_DEBUG_POST__('A', 'unhandled rejection', {
+          reason: reason && reason.message ? reason.message : String(reason)
+        });
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        var app = document.getElementById('app');
+        window.__TRAE_DEBUG_POST__('D', 'dom content loaded', {
+          hasApp: !!app,
+          appChildCount: app ? app.childElementCount : -1,
+          bodyClassName: document.body.className
+        });
+      });
+      window.addEventListener('load', function () {
+        var app = document.getElementById('app');
+        window.__TRAE_DEBUG_POST__('D', 'window loaded', {
+          hasApp: !!app,
+          appChildCount: app ? app.childElementCount : -1,
+          appTextLength: app && app.textContent ? app.textContent.length : 0
+        });
+      });
+      // #endregion
+    </script>
+    <script>
+      const isFileProtocol = window.location.protocol === 'file:'
+      const isDistIndex = /\/dist\/index\.html$/i.test(window.location.pathname)
+      const isLocalStandalone = /\/dist\/local\.html$/i.test(window.location.pathname)
+      if (isFileProtocol && !isLocalStandalone) {
+        const redirectTarget = isDistIndex
+          ? new URL('./local.html', window.location.href).href
+          : new URL('./dist/local.html', window.location.href).href
+        // #region debug-point C:redirect-local-to-dist
+        window.__TRAE_DEBUG_POST__('C', 'redirecting to dist entry', {
+          from: window.location.href,
+          to: redirectTarget
+        });
+        // #endregion
+        window.location.replace(redirectTarget)
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.cn">
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+    <link href="https://fonts.googleapis.cn/css2?family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      if (window.location.protocol !== 'file:') {
+        // #region debug-point C:dev-import-main
+        window.__TRAE_DEBUG_POST__('C', 'dev import main start', {});
+        import('/src/main.tsx')
+          .then(() => window.__TRAE_DEBUG_POST__('C', 'dev import main success', {}))
+          .catch((error) => window.__TRAE_DEBUG_POST__('A', 'dev import main failed', {
+            message: error && error.message ? error.message : String(error)
+          }))
+        // #endregion
+      }
+    </script>
+  </body>
+</html>

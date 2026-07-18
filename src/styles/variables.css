@@ -1,0 +1,32 @@
+:root {
+  /* 傩戏 Design Tokens */
+  --nuo-dark: #0a0a0f;
+  --nuo-gold: #c8a44e;
+  --nuo-red: #b83230;
+  --nuo-ash: #2a2a2e;
+  --nuo-bone: #e8e0d4;
+  --nuo-patina: #4a7c6f;
+
+  --nuo-dark-80: rgba(10, 10, 15, 0.8);
+  --nuo-dark-60: rgba(10, 10, 15, 0.6);
+  --nuo-gold-30: rgba(200, 164, 78, 0.3);
+  --nuo-gold-20: rgba(200, 164, 78, 0.2);
+  --nuo-gold-10: rgba(200, 164, 78, 0.1);
+
+  /* 缓动曲线 — 傩舞步法：顿挫有力 */
+  --nuo-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nuo-ease-slow: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 字体 */
+  --font-title: 'ZCOOL XiaoWei', 'Ma Shan Zheng', 'Microsoft YaHei', serif;
+  --font-body: 'Noto Serif SC', serif;
+  --font-accent: 'ZCOOL QingKe HuangYou', sans-serif;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+}
